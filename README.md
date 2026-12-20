@@ -31,6 +31,8 @@ This independent fork of [Spotifast](https://github.com/crmne/spotifast) that br
 
 ## Quick start
 
+Download installer/portable version from the [releases tab](https://github.com/noobsphaire/spotifast-fork-plugins/releases/tag/v0.18.1)
+
 Use Rust 1.98 or newer. On Windows, install the Visual Studio C++ build tools and Windows SDK. From the repository root, build with native audio and without the optional MilkDrop visualizer.
 
 ```sh

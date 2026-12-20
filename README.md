@@ -8,6 +8,9 @@
   <strong>A native Spotify client with animated lyrics and a local plugin manager.</strong><br>
   Rust &nbsp; · &nbsp; egui &nbsp; · &nbsp; WebAssembly &nbsp; · &nbsp; MIT
 </p>
+Download Windows x64 pre-release: https://github.com/noobsphaire/spotifast-fork/releases/tag/v0.18.0
+
+Known issue: Karaoke Mode is currently not working.
 
 <p align="center">
   <a href="#quick-start">Quick start</a> &nbsp; / &nbsp;

@@ -20,7 +20,7 @@ Known issue: Karaoke Mode is currently not working.
 
 ---
 
-This independent fork of [Spotifast](https://github.com/crmne/spotifast) brings lyrics to the foreground. Open **Plugins** next to **Home**, choose a highlight style, and let the album artwork move behind the words. Your choices stay on your computer.
+This independent fork of [Spotifast](https://github.com/crmne/spotifast) that brings full plugin support and beautiful lyrics to the foreground. Open **Plugins** next to **Home**, choose a highlight style, and let the album artwork move behind the words. Your choices stay on your computer.
 
 | Feature | What it does |
 | --- | --- |

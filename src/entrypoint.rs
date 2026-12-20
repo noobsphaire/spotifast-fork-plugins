@@ -668,6 +668,8 @@ pub(crate) fn run() -> eframe::Result<()> {
         let options = native_options(false, mini, None, geometry);
         let options = profile_options(options, window_file.clone());
         #[cfg(windows)]
+        let recover_window = options.persist_window && options.viewport.fullscreen != Some(true);
+        #[cfg(windows)]
         let thumbbar_enabled = desktop_surfaces && options.viewport.taskbar != Some(false);
         #[cfg(target_os = "linux")]
         let hide_from_taskbar = options.viewport.taskbar == Some(false);
@@ -723,6 +725,18 @@ pub(crate) fn run() -> eframe::Result<()> {
                 use raw_window_handle::HasWindowHandle;
                 if let Ok(handle) = cc.window_handle() {
                     spotifast::window::skip_x11_taskbar(handle.as_raw());
+                }
+            }
+            // eframe has restored the native window before egui receives
+            // viewport input. Respect explicit fullscreen demo captures.
+            #[cfg(windows)]
+            if recover_window
+                && let Some(window) = cc.winit_window()
+                && window.fullscreen().is_some()
+            {
+                window.set_fullscreen(None);
+                if app.restore_maximized_after_lyrics() {
+                    window.set_maximized(true);
                 }
             }
             app.attach(&cc.egui_ctx);

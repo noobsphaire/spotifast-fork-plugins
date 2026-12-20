@@ -1684,6 +1684,12 @@ impl App {
         self.control_devices = Some(guard.devices_slot());
     }
 
+    #[cfg(windows)]
+    pub fn restore_maximized_after_lyrics(&self) -> bool {
+        self.session_lyrics_fullscreen_from
+            .is_some_and(|mode| mode.maximized)
+    }
+
     /// Per-window setup: fonts, icons, loaders, theme. Called every time a
     /// window is (re)created around this long-lived application state.
     pub fn attach(&mut self, ctx: &egui::Context) {
@@ -1752,7 +1758,10 @@ impl App {
         if let Some(mode) = lyrics_left
             && restored_full_screen
         {
-            ctx.send_viewport_cmd(egui::ViewportCommand::Fullscreen(mode.fullscreen));
+            // A stale pre-lyrics mode must not undo native Windows recovery.
+            ctx.send_viewport_cmd(egui::ViewportCommand::Fullscreen(
+                mode.fullscreen && !cfg!(windows),
+            ));
             if mode.maximized {
                 ctx.send_viewport_cmd(egui::ViewportCommand::Maximized(true));
             }
@@ -20847,7 +20856,7 @@ mod tests {
         for (left, expected) in [
             (Some(ordinary), vec![Fullscreen(false)]),
             (Some(maximized), vec![Fullscreen(false), Maximized(true)]),
-            (Some(full_screen), vec![Fullscreen(true)]),
+            (Some(full_screen), vec![Fullscreen(!cfg!(windows))]),
             // Nothing remembered: only macOS keeps the restored state.
             (
                 None,

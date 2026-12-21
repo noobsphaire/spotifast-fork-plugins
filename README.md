@@ -2,7 +2,7 @@
   <img src="packaging/icons/spotifast.svg" width="88" alt="Spotifast">
 </p>
 
-<h1 align="center">Spotifast · Lyrics Edition</h1>
+<h1 align="center">Spotifast Plus</h1>
 
 <p align="center">
   <strong>Synced lyrics, moving album colors and animated playlist covers.</strong><br>

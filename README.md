@@ -5,68 +5,86 @@
 <h1 align="center">Spotifast · Lyrics Edition</h1>
 
 <p align="center">
-  <strong>A native Spotify client with animated lyrics and a local plugin manager.</strong><br>
-  Rust &nbsp; · &nbsp; egui &nbsp; · &nbsp; WebAssembly &nbsp; · &nbsp; MIT
+  <strong>Synced lyrics, moving album colors and animated playlist covers.</strong><br>
+  A native Spotify client built with Rust, egui and WebAssembly.
 </p>
-
-Known issue: Karaoke Mode is currently not working.
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> &nbsp; / &nbsp;
-  <a href="#sing-along">Karaoke</a> &nbsp; / &nbsp;
-  <a href="plugins/README.md">Plugin guide</a> &nbsp; / &nbsp;
-  <a href="plugins/examples/Ripple.wat">Example plugin</a>
+  <a href="https://github.com/noobsphaire/spotifast-fork-plugins/releases/latest"><strong>Download for Windows x64</strong></a>
+  &nbsp; · &nbsp; <a href="#quick-start">Quick start</a>
+  &nbsp; · &nbsp; <a href="#plugins">Plugins</a>
+  &nbsp; · &nbsp; <a href="plugins/README.md">Developer guide</a>
 </p>
-
----
-
-This independent fork of [Spotifast](https://github.com/crmne/spotifast) that brings full plugin support and beautiful lyrics to the foreground. Open **Plugins** next to **Home**, choose a highlight style, and let the album artwork move behind the words. Your choices stay on your computer.
-
-| Feature | What it does |
-| --- | --- |
-| **Beautiful Lyrics** | Follows synced lines with a bright highlight. Classic lifts each letter as the highlight passes. Soft Sweep keeps letters still. |
-| **Ambient Flow** | Moves a blurred version of the cover behind fullscreen lyrics. Respects reduced motion. |
-| **Karaoke Mode** | Enlarges lyrics and offers a vocal reduction switch in the side panel and fullscreen view. |
-| **Plugin manager** | Discovers local WebAssembly effects, remembers your selection and reloads edits while the app runs. |
 
 ## Quick start
 
-Download installer/portable version from the [releases tab](https://github.com/noobsphaire/spotifast-fork-plugins/releases/tag/v0.18.1) OR (if you want to build it yourself)
+1. Open the [latest release](https://github.com/noobsphaire/spotifast-fork-plugins/releases/latest) and expand **Assets**. Choose the **.msi** installer or extract the Windows **.zip** and run `spotifast.exe`.
+2. Sign in, play a song with synced lyrics and open **Lyrics**. Click a timed line to jump to it.
+3. Select **Plugins** next to **Home**. Open **Beautiful Lyrics → Settings** to choose a highlight style, then try **Ambient Flow** to bring the album colors into the rest of the window.
 
-Use Rust 1.98 or newer. On Windows, install the Visual Studio C++ build tools and Windows SDK. From the repository root, build with native audio and without the optional MilkDrop visualizer.
+## Plugins
+
+| Plugin | What you can do |
+| --- | --- |
+| **Beautiful Lyrics** | Follow the current line in the sidebar or fullscreen. **Classic** lifts each letter as it lights up. **Soft Sweep** keeps the letters still. |
+| **Ambient Flow** | Animate blurred album artwork behind the lyrics. In **Settings**, blend it into the main page, library sidebar and player bar independently. |
+| **GIF playlist covers** | Animate your playlist artwork in the playlist header and library sidebar. |
+| **Discord Rich Presence** | Show the current song, artist and available Spotify artwork on your Discord profile. Off by default on Windows. |
+| **Karaoke Mode** | Enlarge the lyrics for singing along. See the [vocal reduction limitation](#karaoke-mode). |
+
+Beautiful Lyrics estimates the sweep between line timestamps. Untimed lyrics stay still. Reduced motion keeps Ambient Flow and GIF covers static.
+
+### Animated playlist covers
+
+Enable **Plugins → GIF playlist covers**, open a playlist you can edit and choose a GIF in **Edit playlist**. Save the change to see it animate.
+
+**The animation stays on this computer.** Spotify receives a JPEG of the first frame, which is what other listeners see. Choose a still image to remove the local animation.
+
+| File size | Dimensions | Frames | Total pixels |
+| --- | --- | --- | --- |
+| Up to 20 MB | Up to 1024 × 1024 | Up to 180 | Up to 12 million |
+
+All four limits apply together. For example, a 320 × 320 GIF with 110 frames uses 11,264,000 pixels and fits the pixel budget.
+
+### Discord Rich Presence
+
+Open Discord desktop, allow activity sharing in Discord and turn on **Plugins → Discord Rich Presence**. Start a song to share it. Pause playback or turn the plugin off to clear your activity. No Discord developer account or bot token is needed.
+
+### Karaoke Mode
+
+> [!IMPORTANT]
+> Vocal reduction does not work with Soloist or remote playback. You can still use the larger lyrics.
+
+To try vocal reduction, choose **Use built-in player**, play locally in stereo with mono turned off, then open **Lyrics → Vocal reduction**. Switching players can stop the current track. The filter can soften centered instruments and leave some vocals audible.
+
+## Updates
+
+Open **Settings → Check for updates** to check manually. Automatic checks run at startup and every six hours when network settings allow. With **Update automatically** enabled, fully quit Spotifast, including the tray icon, and reopen it to apply a downloaded update.
+
+Windows x64 builds verify the publisher’s signature and package hash before installation. Stable builds skip prereleases. If you use a version older than **0.18.2**, install the latest Lyrics Edition manually once to switch to this fork’s update channel.
+
+## Make a lyrics plugin
+
+Start with [Ripple](plugins/examples/Ripple.wat). Choose **Plugins → Install plugin**, select the file and click **Enable**. You can also use **Open plugins folder** and drop in a trusted `.wat` or `.wasm` file. Spotifast looks for changes about every two seconds.
+
+The [plugin guide](plugins/README.md#writing-a-plugin) explains how to control brightness and letter lift through `lyrics_v1`. This interface is for lyric effects. Features such as Discord Rich Presence are built into the app.
+
+## Build from source
+
+Use Rust 1.98 or newer. Windows builds need the Visual Studio C++ build tools and Windows SDK. From the repository root, build with native audio and the optional MilkDrop visualizer disabled.
 
 ```sh
-cargo run --locked --no-default-features --features soloist-native-audio
+cargo build --release --locked --no-default-features --features soloist-native-audio
 ```
 
-For a release build, replace `run` with `build --release`. The Windows executable will be at `target/release/spotifast.exe`. See the [upstream build guide](https://spotifast.rocks/getting-started/#build-from-source) for Linux dependencies and MilkDrop prerequisites.
+The Windows executable is at `target/release/spotifast.exe`. See the [upstream build guide](https://spotifast.rocks/getting-started/#build-from-source) for Linux dependencies and MilkDrop prerequisites.
 
-1. Sign in and play a track with synced lyrics.
-2. Open **Plugins → Beautiful Lyrics → Settings** and choose **Classic** or **Soft Sweep**.
-3. Open lyrics and expand to fullscreen. Click a timed line to jump to it.
+The upstream mock Cast signing key is excluded. Only tests that simulate a signing device need `SPOTIFAST_CAST_TEST_KEY` pointing to the upstream fixture.
 
-The animation estimates progress between line timestamps. Plain lyrics have no timed sweep.
-
-## Sing along
-
-Turn on **Karaoke Mode** in Plugins. Use **Vocal reduction** in lyrics to compare the original mix with the reduced one. The switch affects playback even when you close lyrics.
-
-> **Windows Soloist and remote devices** cannot apply the filter. Choose **Use built-in player**, resume playback on this computer and turn off mono. Switching players can stop the current track.
-
-The filter reduces shared stereo content while preserving low bass. It can soften centered instruments, and vocals mixed to the sides can remain.
-
-## Make a plugin
-
-Try [Ripple](plugins/examples/Ripple.wat) with **Plugins → Install plugin**, then choose **Enable**. You can also drop a trusted `.wat` or `.wasm` file directly into the **Open plugins folder** location. The manager checks for edits about every two seconds.
-
-The [developer guide](plugins/README.md#writing-a-plugin) walks through a first effect, the `lyrics_v1` interface and troubleshooting. Each plugin controls the brightness and lift of the active lyric. One lyric effect can run alongside both built-in modes.
-
-## Source notes
-
-- [Plugin host](src/plugins.rs) · [Lyrics renderer](src/ui/lyrics.rs) · [Audio processing](src/eq.rs) · [Plugin controls](src/ui/settings.rs)
-- This is a source snapshot. The upstream updater can replace a custom build. Turn off automatic updates in Settings if you want to keep this fork.
-- The upstream mock Cast signing key is excluded. Only tests that simulate a signing device need `SPOTIFAST_CAST_TEST_KEY` pointing to the original upstream test fixture. No key is needed to build or run the app.
+[Plugin host](src/plugins.rs) · [Lyrics renderer](src/ui/lyrics.rs) · [Discord integration](src/discord.rs) · [Publishing updates](packaging/windows/updates.md)
 
 ## Credits
 
-Based on [crmne/spotifast](https://github.com/crmne/spotifast) by Carmine Paolino and contributors. This fork is independent of Spotify. Distributed under the [MIT license](LICENSE).
+Built with ❤️ by [Carmine Paolino](https://github.com/crmne), [noobsphaire](https://github.com/noobsphaire) and contributors.
+
+Lyrics Edition is an independent fork of [Spotifast](https://github.com/crmne/spotifast). It is unaffiliated with Spotify. Distributed under the [MIT license](LICENSE).

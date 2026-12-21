@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/noobsphaire/spotifast-fork-plugins/releases/latest"><strong>Download for Windows x64</strong></a>
+  <a href="https://github.com/noobsphaire/spotifast-plus/releases/latest"><strong>Download for Windows x64</strong></a>
   &nbsp; · &nbsp; <a href="#quick-start">Quick start</a>
   &nbsp; · &nbsp; <a href="#plugins">Plugins</a>
   &nbsp; · &nbsp; <a href="plugins/README.md">Developer guide</a>
@@ -18,7 +18,7 @@
 
 ## Quick start
 
-1. Open the [latest release](https://github.com/noobsphaire/spotifast-fork-plugins/releases/latest) and expand **Assets**. Choose the **.msi** installer or extract the Windows **.zip** and run `spotifast.exe`.
+1. Open the [latest release](https://github.com/noobsphaire/spotifast-plus/releases/latest) and expand **Assets**. Choose the **.msi** installer or extract the Windows **.zip** and run `spotifast.exe`.
 2. Sign in, play a song with synced lyrics and open **Lyrics**. Click a timed line to jump to it.
 3. Select **Plugins** next to **Home**. Open **Beautiful Lyrics → Settings** to choose a highlight style, then try **Ambient Flow** to bring the album colors into the rest of the window.
 

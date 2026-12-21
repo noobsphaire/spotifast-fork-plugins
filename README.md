@@ -53,7 +53,7 @@ Open **Plugins → Lyrics Studio → Settings**. Try a combination in the live p
 | **Animation** | Turn off the moving highlight while keeping the current line visible. |
 | **Desktop overlay** | Adjust window width, background opacity and the next-line preview. |
 
-**Try it for sing-alongs** · Choose Bold, center the text, set size to 125% and leave the next line visible. **Reset to defaults** restores the Studio settings.
+**Try it for sing alongs** · Choose Bold, center the text, set size to 125% and leave the next line visible. **Reset to defaults** restores the Studio settings.
 
 ## More in Plugins
 

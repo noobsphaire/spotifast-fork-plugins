@@ -61,7 +61,7 @@ To try vocal reduction, choose **Use built-in player**, play locally in stereo w
 
 Open **Settings → Check for updates** to check manually. Automatic checks run at startup and every six hours when network settings allow. With **Update automatically** enabled, fully quit Spotifast, including the tray icon, and reopen it to apply a downloaded update.
 
-Windows x64 builds verify the publisher’s signature and package hash before installation. Stable builds skip prereleases. If you use a version older than **0.18.2**, install the latest Lyrics Edition manually once to switch to this fork’s update channel.
+Windows x64 builds verify the publisher’s signature and package hash before installation. Stable builds skip prereleases. If you use a version older than **0.18.2**, install the latest version manually once to switch to this fork’s update channel.
 
 ## Make a lyrics plugin
 
@@ -87,4 +87,4 @@ The upstream mock Cast signing key is excluded. Only tests that simulate a signi
 
 Built with ❤️ by [Carmine Paolino](https://github.com/crmne), [noobsphaire](https://github.com/noobsphaire) and contributors.
 
-Lyrics Edition is an independent fork of [Spotifast](https://github.com/crmne/spotifast). It is unaffiliated with Spotify. Distributed under the [MIT license](LICENSE).
+Spotifast Plus is an independent fork of [Spotifast](https://github.com/crmne/spotifast). It is unaffiliated with Spotify. Distributed under the [MIT license](LICENSE).

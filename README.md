@@ -50,13 +50,6 @@ All four limits apply together. For example, a 320 × 320 GIF with 110 frames us
 
 Open Discord desktop, allow activity sharing in Discord and turn on **Plugins → Discord Rich Presence**. Start a song to share it. Pause playback or turn the plugin off to clear your activity. No Discord developer account or bot token is needed.
 
-### Karaoke Mode
-
-> [!IMPORTANT]
-> Vocal reduction does not work with Soloist or remote playback. You can still use the larger lyrics.
-
-To try vocal reduction, choose **Use built-in player**, play locally in stereo with mono turned off, then open **Lyrics → Vocal reduction**. Switching players can stop the current track. The filter can soften centered instruments and leave some vocals audible.
-
 ## Updates
 
 Open **Settings → Check for updates** to check manually. Automatic checks run at startup and every six hours when network settings allow. With **Update automatically** enabled, fully quit Spotifast, including the tray icon, and reopen it to apply a downloaded update.

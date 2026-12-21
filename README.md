@@ -46,10 +46,6 @@ Enable **Plugins → GIF playlist covers**, open a playlist you can edit and cho
 
 All four limits apply together. For example, a 320 × 320 GIF with 110 frames uses 11,264,000 pixels and fits the pixel budget.
 
-### Discord Rich Presence
-
-Open Discord desktop, allow activity sharing in Discord and turn on **Plugins → Discord Rich Presence**. Start a song to share it. Pause playback or turn the plugin off to clear your activity. No Discord developer account or bot token is needed.
-
 ## Updates
 
 Open **Settings → Check for updates** to check manually. Automatic checks run at startup and every six hours when network settings allow. With **Update automatically** enabled, fully quit Spotifast, including the tray icon, and reopen it to apply a downloaded update.
